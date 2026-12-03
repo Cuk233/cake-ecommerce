@@ -1,6 +1,6 @@
 # Union Bakery — Cake E-Commerce Website
 
-An editorial cake e-commerce storefront built with **Next.js 16 (App Router)**, **TypeScript**, **Tailwind CSS v4**, and **Shadcn UI** for the Antikode Frontend Developer Test.
+An editorial cake e-commerce storefront built with **Next.js 16 (App Router)**, **TypeScript**, **Tailwind CSS v4**, and **Shadcn UI**.
 
 ## Features
 
