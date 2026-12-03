@@ -39,9 +39,9 @@ Copy `.env.example` to `.env.local`:
 cp .env.example .env.local
 ```
 
-| Variable | Description | Default |
-| :--- | :--- | :--- |
-| `NATRON_API_BASE_URL` | Base URL for the Natron Shopify Storefront API | `https://api-natron.antikode.dev/api` |
+| Variable | Description | 
+| :--- | :--- |
+| `NATRON_API_BASE_URL` | Base URL for the Natron Shopify Storefront API |
 
 ### 3. Run Locally
 

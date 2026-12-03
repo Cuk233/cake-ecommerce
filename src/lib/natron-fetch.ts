@@ -29,8 +29,13 @@ export class NatronApiError extends Error {
   }
 }
 
-const NATRON_BASE_URL =
-  process.env.NATRON_API_BASE_URL ?? "https://api-natron.antikode.dev/api";
+function getNatronBaseUrl(): string {
+  const baseUrl = process.env.NATRON_API_BASE_URL?.trim();
+  if (!baseUrl) {
+    throw new Error("NATRON_API_BASE_URL environment variable is required");
+  }
+  return baseUrl.replace(/\/+$/, "");
+}
 
 interface NatronFetchOptions {
   method?: "GET" | "POST";
@@ -56,7 +61,7 @@ export async function natronFetch<T>(
     retryOn429 = true,
   } = options;
 
-  const url = `${NATRON_BASE_URL}${endpoint.startsWith("/") ? endpoint : `/${endpoint}`}`;
+  const url = `${getNatronBaseUrl()}${endpoint.startsWith("/") ? endpoint : `/${endpoint}`}`;
   const headers: Record<string, string> = {
     Accept: "application/json",
   };
